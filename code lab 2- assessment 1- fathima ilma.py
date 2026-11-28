@@ -25,28 +25,48 @@ mediumpage=tk.Frame(root)
 hardpage=tk.Frame(root)
 ending=tk.Frame(root)
 
-PAGES= {
+PAGES={
     "Home":homepage,
     "Easy":easypage,
     "Medium":mediumpage,
-    "Hard":hardpage
+    "Hard":hardpage,
     "Ending":ending,
 }
+num1= 0
+num2=0
+score=0
+maxques=10
+questionstart=0
+correctanswer=0
+currentanswer= False
+answered=False
+current_level="Easy"
+
 for page in PAGES.value():
     page.grid(row = 1, column= 0)
 
-    num1= 0
-    num2=0
-    score=0
-    maxques=10
-    questionstart=0
-    correctanswer=0
-    currentanswer= False
-    answered=False
-    current_level="Easy"
-
-
-    def showpage(level):
+tk.Label(homepage, text= "THE MATH QUIZ ^^", font=("times new roman", 24,"bold")).grid(pady=20)
+#button for level
+tk.Button(
+    homepage, 
+    text="Easy level",
+    font=("times new roman",12),
+command= lambda: showpage("Easy"),
+          ).grid(pady=10)
+#lambda makes sure the command isnt called right away 
+tk.Button(
+    homepage, 
+    text="Medium level",
+    font=("times new roman",12),
+    command= lambda: showpage("Medium"),
+          ).grid(pady=10)
+tk.Button(
+    homepage, 
+    text="Hard level",
+    font=("times new roman",12),
+    command= lambda: showpage("Hard"),
+          ).grid(pady=10)
+def showpage(level):
         global num1, num2, score, questionstart, correctanswer, currentanswer
         currentlevel= 0
         score=0
