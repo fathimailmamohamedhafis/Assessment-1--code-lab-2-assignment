@@ -3,7 +3,6 @@ import tkinter as tk
 
 from random import choice, randint
 
-from mathquiz import next_question
 
 
 
@@ -66,32 +65,63 @@ tk.Button(
     font=("times new roman",12),
     command= lambda: showpage("Hard"),
           ).grid(pady=10)
-def showpage(level):
-        global num1, num2, score, questionstart, correctanswer, currentanswer
-        currentlevel= 0
-        score=0
-        questionstart=False
-        answered=False
-        currentanswer=""
-        
 
-        if level in ("Easy", "Medium", "Hard"):
+#now making ui (user interface) for each levell
+quiz={}
+for levelname, frame in [
+    ("Easy", easypage)
+    ("Medium", mediumpage)
+    ("Hard", hardpage)
+]:
+    tk.Label(
+        frame, text=f"{levelname} Level", font=("Times new roman", 14,"bold")).grid(pady=(10,5))
+    scorelabel= tk.Label(frame, text= "score:0",font= ("Times new roman", 14,"bold"), fg="black")
+    scorelabel.grid(pady=5)
+    queslabel=tk.Label (Frame, text = "", font=("Times new roman", 14, "bold"))
+    queslabel.grid(pady=15)
+    enter=tk.Entry(Frame, font=("Times new roman", 18),justify="center")
+    enter.grid(pady=10)
+    buttonrow= tk.Frame(frame)
+    buttonrow.grid(pady=10)
+    tk.Button(
+        buttonrow,
+        text="submit and check answer",
+        font=("times new roman", 14),
+        command=lambda:numbers(),).grid(row=0,column=0,padx=10)
+    tk.Button(
+        buttonrow,
+        text="Next question",
+        font=("times new roman", 14),
+        command=lambda:next_question(),
+    ).grid(row=0,column=1,padx=10)
+
+    resultlabel= tk.Label(frame,text="",font=("times new roman", 14),fg="green")
+    resultlabel.grid(pady=10)
+    quiz[levelname]={
+        "scorelabel":scorelabel,
+        "questionlabel":queslabel,
+        "enter":enter,
+        "resultlabel": resultlabel,
+    }
+
+    #making the final ending page
+    endingscorelabel=tk.Label(ending,text="",font=("times new roman", 20, "bold"))
+    endingscorelabel.grid(pady=30)
+    tk.Button(
+        ending,
+        text="back to home page",
+        font=("times new roman", 14),
+        command=lambda:showpage("Home"),
+    ).grid(pady=10)
+    
+
+     
             
 
-            ui = "quiz"[level]
-            #checking a dictionary of the certain level.
-            ui["score_label"].config(text="score: 0", fg ="black")
-            #resets score
-            ui["result_label"].config(text="", fg= "purple")
-            #clears feedback 
-            ui["entry"].config(state="normal")
-            #unlocks text box
-            next_question()
-            
-
-        PAGES[level].tkraise()
+          
 
     def generate(level):
+        global num1, num2, score,correctanswer
 
         operation= choice (["+", "-", "*", "/"])
 
@@ -147,6 +177,31 @@ def showpage(level):
            display = f"{divident} / {divisor}"
 
         return a, b , operation, answer, display 
+    def showpage(level):
+       global score, questionstart,current_level, currentanswer, answered
+       current_level= 0
+       currentanswer=False
+       answered=False
+       questionstart=0
+
+       if level in ("East", "Medium", "Hard"):
+          ui=quiz[level]
+          ui["scorelabel"].config(text="score:0", fg="black")
+          ui["resultlabel"].config(text)
+      
+       
+
+    def next_question():
+       global questionstart, currentanswer,answered,current_level
+       if current_level not in quiz:
+          return
+       questionstart+=1
+       if questionstart.maxques:
+          endingscorelabel.config(text=f"Quiz is done! final score is: {score}!")
+       
+         
+          showpage("ending")
+          return
 
     def numbers ():
        #check if users input matches correctanswer and update the score.
@@ -179,8 +234,7 @@ def showpage(level):
            text = "oh, its wrong...., the correct answer is {correctanswer}", fg= "red")
 
 
-        def next_question():
-        
+       
 
 
     
