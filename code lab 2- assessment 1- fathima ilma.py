@@ -5,6 +5,8 @@ from random import choice, randint
 
 from mathquiz import next_question
 
+
+
 root = tk. TK()
 root.title("MATH QUIZ")
 root. geometry("700x700")
@@ -27,10 +29,11 @@ PAGES= {
     "Home":homepage,
     "Easy":easypage,
     "Medium":mediumpage,
+    "Hard":hardpage
     "Ending":ending,
 }
 for page in PAGES.value():
-    page.grid(row = 0, column= 0)
+    page.grid(row = 1, column= 0)
 
     num1= 0
     num2=0
@@ -40,29 +43,31 @@ for page in PAGES.value():
     correctanswer=0
     currentanswer= False
     answered=False
-    current_level="easy"
+    current_level="Easy"
 
 
-    def showpage(level)
+    def showpage(level):
         global num1, num2, score, questionstart, correctanswer, currentanswer
-        currentlevel= level
+        currentlevel= 0
         score=0
-        questionstart=0
+        questionstart=False
         answered=False
-        currentanswer=False
+        currentanswer=""
+        
 
         if level in ("Easy", "Medium", "Hard"):
             
 
             ui = "quiz"[level]
             #checking a dictionary of the certain level.
-            ui["score_label"].config(text="score: 0" fg: "black")
+            ui["score_label"].config(text="score: 0", fg ="black")
             #resets score
             ui["result_label"].config(text="", fg= "purple")
             #clears feedback 
             ui["entry"].config(state="normal")
             #unlocks text box
             next_question()
+            
 
         PAGES[level].tkraise()
 
@@ -103,7 +108,8 @@ for page in PAGES.value():
              a, b = randint= (50, 100), randint (50, 100)
             else:
              a,b = randint (100, 500), randint (100,500)
-             answer = a*bdisplay = f"{a} * {b}= ?"
+             answer = a*b 
+             display = f"{a} * {b}= ?"
         else: #division
            if level== "Easy" : 
               divisor = randint (10, 50) # picking the divisor and quotient first causee itll multiply to get the exact divident
@@ -151,6 +157,10 @@ for page in PAGES.value():
         #increses the score if the users answer is correct
         ui["result_label"]. config(
            text = "oh, its wrong...., the correct answer is {correctanswer}", fg= "red")
+
+
+        def next_question():
+        
 
 
     
