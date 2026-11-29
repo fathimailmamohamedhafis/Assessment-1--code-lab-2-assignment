@@ -29,6 +29,7 @@ def studentfile():
             f"Couldn't find {DATAFILE}"
         )
         return
+    
     try:
         with open (DATAFILE,"r")as f:
             lines=f.readlines()
@@ -39,3 +40,43 @@ def studentfile():
 
         #this first line will show how many students is in the class
         totalstudents=int(lines[0].strip())
+
+        for i in range (1, totalstudents+1 ):
+            if i >=len(lines):
+                break#loop through rest of the lines
+
+            line = lines[i].strip()
+            if line== "":
+                continue
+
+            parts= line.split(",")
+
+            #unpack the comma seperated values
+            studentid = parts[0].strip()
+            studentname = parts[1].strip()
+            cw1=int(parts[2].strip())
+            cw2=int(parts[3].strip())
+            cw3=int(parts[4].strip())
+            marks=int(parts[5].strip())
+
+            #calculates total and percentage 
+            totalcw = cw1 + cw2+ cw3
+            overallscore= totalcw +marks
+            overallpct = (overallscore/160)*100
+            lettergrade= grade(overallpct)
+            #store everything in dictionary 
+            record={
+                "id": studentid,
+                "name": studentname,
+                "cw1": cw1, 
+                "cw2": cw2,
+                "cw3": cw3, 
+                "totalcw": totalcw,
+                "exam": marks,
+                "totalscore": overallscore,
+                "percentage":overallpct,
+                "grade":lettergrade,
+            }
+
+
+
