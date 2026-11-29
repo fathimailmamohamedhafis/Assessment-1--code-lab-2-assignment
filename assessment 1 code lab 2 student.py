@@ -95,4 +95,83 @@ def formatsinglestu(student):
     text+= f"student grade:{student['grade']}\n"
     text+=  "-" * 52 + "\n"
     return text
+def writetoscreen(texttoshow):
+    #this will clear main display and writes new text in it
+
+    displaybox.config(state="normal")
+    displaybox.delete("1.0", tk.END)
+    displaybox.insert(tk.END, texttoshow)
+    displaybox.config(state="disabled")
+
+
+def showstudents():
+    #displays all students and class average at bottom
+
+    if len (student_list)== 0:
+        writetoscreen("no student records found")
+        return
+    report = "all student records\n"
+    report+="="* 52+ "\n\n"
+
+    sumofpercentage= 0
+
+    for student in student_list:
+        report += formatsinglestu(student)
+        sumofpercentage += student ["percentage"]
+
+    count = len(student_list)
+    classaverage = sumofpercentage/count
+
+    report += "\nCLASS SUMMARY\n"
+    report+= "=" * 52 + "\n"
+    report+= f"number of students in class :{count}\n"
+    report+= f"average percentage mark:  {classaverage:.1f}%\n"
+
+    writetoscreen(report)
+    statuslabel.config(text=f"showing all {count} student records")
+    
+def findindividualstudent():
+    #searches for student by name or stu no.
+    if len (student_list)==0:
+        writetoscreen("no records loaded ")
+        return
+
+    query = searchentry.get ().strip().lower()
+
+    if query =="": #this asks for input of student name or id
+        messagebox.showinfo("input needed")
+        return
+
+    matches = []
+    for student in student_list:
+        #checks if search matches the student 
+        statuslabel.config(text="search returned 0 results")
+
+    else: 
+        report = f"search result for '{search_entry.get().strip().upper}\n"
+        report += "=" * 52 + "\n\n"
+        for match in matches:
+            report += formatsinglestu(match)
+
+
+        writetoscreen(report)
+        statuslabel.config(text=f"found{len(matches)} mayching records.")
+
+def highstudent():
+    #finds and displays students with highest marks 
+    if len (student_list)==0:
+        writetoscreen("no records loaded")
+        return
+
+    topstudent= student_list[0]
+
+    for student in student_list:
+        if student["total_score"]> topstudent["total_score"]:
+            topstudent= student 
+    report = "student with highest score\n"
+    report+= "=" * 52 + "\n\n"
+    report += formatsinglestu(topstudent)
+
+    writetoscreen(report)
+    
 
