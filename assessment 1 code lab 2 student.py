@@ -20,4 +20,22 @@ def grade(percentage):
         return "F"
 def studentfile():
     #this will read the studentMarks file and store each student as a dictionary
-    
+    global student_list
+    student_list[]
+
+    if not os.path.exists(DATAFILE):
+        messagebox.showerror(
+            "missing file",
+            f"Couldn't find {DATAFILE}"
+        )
+        return
+    try:
+        with open (DATAFILE,"r")as f:
+            lines=f.readlines()
+            
+        if len(lines)==0:
+            messagebox.showwarning ("file is empty..")
+            return 
+
+        #this first line will show how many students is in the class
+        totalstudents=int(lines[0].strip())
