@@ -3,11 +3,13 @@ import os
 import random
 
 jokes= []
-textsetup= ""
-punchline=""
-#finds resources
-script= os.path.dirname(os.path.abspath(__file__))
-jokefile = os.path.join (script, "resources", "rendomjokes.txt")
+
+currenttextsetup =""
+currentpunchline=""
+#finds resourcess
+
+
+jokefile = r"c:\Users\farmi\Downloads\randomJokes.txt"
 
 
 try:
@@ -19,20 +21,22 @@ try:
                 q= part [0].strip()+"?"
                 a= part [1].strip()
                 if q and a:
-                    jokes.append((q.a))
+                    jokes.append((q,a))
 except FileNotFoundError:
     print ("couldn't find jokes in resources") #for my information
 
 def inputjoke():#inputs joke and checks if no joke is loaded
-    global textsetup, punchline
+    global textsetup, punchline, 
     if len(jokes) ==0:
         textsetup.config(text="no jokes loaded....")
         punchline.config(text="")
         return 
 
-    textsetup, punchline= random.choice(jokes)
+    currenttextsetup, currentpunchline= random.choice(jokes)
     textsetup.config(text=textsetup)
     punchline.config(text="")
+  
+    
 
 
 def punchlinereveal ():
@@ -54,11 +58,11 @@ punchline.pack(pady=10)
 btn_frame = tk.Frame (root)
 btn_frame.pack(pady=20)
 #shows punchline
-tk.Button(btn_frame, text= "show punchline", font =("times new roman", 12), command=punchline).pack(side="left", padx=6)
+tk.Button(btn_frame, text= "show punchline", font =("times new roman", 12), command=punchlinereveal,).pack(side="left", padx=6)
 #goes to next joke
-tk.Button(btn_frame, text= "next joke!", font =("times new roman", 12), command=jokes).pack(side="left", padx=6)
+tk.Button(btn_frame, text= "next joke!", font =("times new roman", 12), command=inputjoke,).pack(side="left", padx=6)
 
 #quits app
-tk.Button(btn_frame, text= "show punchline", font =("times new roman", 12), command=root.destroy).pack(side="left", padx=6)
+tk.Button(btn_frame, text= "quit", font =("times new roman", 12), command=root.destroy).pack(side="left", padx=6)
 
 root.mainloop()
