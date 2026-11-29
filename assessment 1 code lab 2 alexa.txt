@@ -1,6 +1,9 @@
 import tkinter as tk
 import os 
 import random
+root = tk.Tk()
+root.title ("ALEXA's jokes ^^")
+root.geometry ("700x700")
 
 jokes= []
 
@@ -10,7 +13,14 @@ currentpunchline=""
 
 
 jokefile = r"c:\Users\farmi\Downloads\randomJokes.txt"
+bgimage= tk.PhotoImage(file = r"c:\Users\farmi\OneDrive\Pictures\Screenshots 1\Screenshot 2026-11-29 154635.png")
+bgimage= bgimage.zoom(2,2)#doubles width and height
+bglabel= tk.Label(root, image=bgimage)
+bglabel.place (x=0, y=0, relwidth= 1, relheight=1)
+bglabel.image=bgimage
 
+content= tk.Frame(root)
+content.pack(expand=True)
 
 try:
     with open(jokefile, "r", encoding="utf-8") as f:
@@ -26,27 +36,24 @@ except FileNotFoundError:
     print ("couldn't find jokes in resources") #for my information
 
 def inputjoke():#inputs joke and checks if no joke is loaded
-    global textsetup, punchline, 
+    global currenttextsetup, currentpunchline
     if len(jokes) ==0:
         textsetup.config(text="no jokes loaded....")
         punchline.config(text="")
         return 
 
     currenttextsetup, currentpunchline= random.choice(jokes)
-    textsetup.config(text=textsetup)
+    textsetup.config(text=currenttextsetup)
     punchline.config(text="")
   
     
 
 
 def punchlinereveal ():
-    punchline.config(text= punchline)
+    punchline.config(text= currentpunchline)
 
-root = tk.Tk()
-root.title ("ALEXA's jokes ^^")
-root.geometry ("700x700")
 
-tell_btn = tk.Button(root, text="Alexa say a joke", font = ("Times new roman", 14), command= jokes)
+tell_btn = tk.Button(root, text="Alexa say a joke", font = ("Times new roman", 14), command= inputjoke)
 tell_btn.pack(pady=10)
 #button for alexa to tell a joke
 textsetup = tk.Label(root, text="", font = ("Times new roman", 14),  wraplength=440)
