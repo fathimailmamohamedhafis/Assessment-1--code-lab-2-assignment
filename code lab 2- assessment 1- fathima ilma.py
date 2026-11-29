@@ -99,19 +99,21 @@ for levelname, frame in [
      enter.grid(pady=10)
      buttonrow= tk.Frame(frame)
      buttonrow.grid(pady=10)
+     #question labels for score and ques and a button
      tk.Button(
         buttonrow,
         text="submit and check answer",
         font=("times new roman", 14),
         command=lambda:numbers(),
         ).grid(row=0,column=0,padx=10)
+     #submit button
      tk.Button(
         buttonrow,
         text="Next question",
         font=("times new roman", 14),
         command=lambda:next_question(),
     ).grid(row=0,column=1,padx=10)
-
+#next question button
      resultlabel= tk.Label(frame,text="",font=("times new roman", 14),fg="green")
      resultlabel.grid(pady=10)
      quiz[levelname]={
@@ -122,10 +124,9 @@ for levelname, frame in [
      }
 
       #making the final ending page
-     endingscorelabel=tk.Label(
-        ending,text="",font=("times new roman", 20, "bold")
-     )
+     endingscorelabel=tk.Label(ending,text="",font=("times new roman", 20, "bold"))
      endingscorelabel.grid(pady=30)
+
      tk.Button(
         ending,
         text="back to home page",
@@ -177,6 +178,7 @@ for levelname, frame in [
             elif level == "Medium":
                a= randint(10,15)
                b= randint (10, 15)
+               #makes the number generated random between 10 and btween 15
             else:
                a = randint (10, 50)
                b= randint (10,50)
@@ -193,18 +195,18 @@ for levelname, frame in [
            elif level == "Medium":
               divisor = randint (5, 15)
               quotient = randint (5, 15)
-           else :
+           else :#division
               divisor = randint (10, 30)
               quotient = randint (10, 30)
-           divident = divisor * quotient 
-           a, b = divident, divisor
-           answer = quotient 
+              divident = divisor * quotient 
+              a, b = divident, divisor
+              answer = quotient 
            #puts large number first and smaller number 2nd
-           display = f"{divident} / {divisor}=?"
-           num1 = a 
-           num2= b
-           correctanswer= answer
-           return a, b , operation, answer, display 
+              display = f"{divident} / {divisor}=?"
+        num1 = a 
+        num2= b
+        correctanswer= answer
+        return a, b , operation, answer, display 
      def showpage(level):
        global score, questionstart,current_level, currentanswer, answered
        
@@ -216,6 +218,7 @@ for levelname, frame in [
        questionstart=0
 
        if level in ("Easy", "Medium", "Hard"):
+          score= 0
           ui=quiz[level]
           ui["scorelabel"].config(text="score:0", fg="black")
           ui["resultlabel"].config(text="", fg="green")
@@ -231,10 +234,12 @@ for levelname, frame in [
        PAGES[level].tkraise()
      
 
-     def next_question():
+     def next_question(): #below the global variable tracks the quiz's progress and answers across the apps progress
        global questionstart, currentanswer,answered,current_level
+       
        if current_level not in quiz:
           return
+       #stopping the quiz early if the current level is missing or invalid inside the dictionary of the quiz
        questionstart+=1
        if questionstart>maxques:
           endingscorelabel.config(text=f"Quiz is done! final score is: {score}!")
@@ -245,14 +250,21 @@ for levelname, frame in [
        answered = False
        currentanswer= False
 
-       ui = quiz[current_level]
+       ui = quiz[current_level]#takes ui for the difficulty 
+       generated= generate(current_level)
 
 
-       _, _, _, _, display= generate(current_level)
+       if not isinstance(generated,(list, tuple))or len (generated)<5: #this makes sure atleast 5 items have been generated before unpacking
+          return
+
+
+       _, _, _, _, display= generated[:5] #displaying text of only the 5th item and ignoring the first 4 values
+       #updating questions text and then resetting the box where the user inputs the answer
        ui["questionlabel"].config(text=display)
        ui["enter"].config(state="normal")
        ui["enter"].delete(0, tk.END)
        ui["enter"].focus()
+       #status message sgowing and indication of a new question
        ui["resultlabel"].config(
           text=f"questions {questionstart} of {maxques}- has not yet been answered!",
           fg="red",
