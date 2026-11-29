@@ -77,6 +77,22 @@ def studentfile():
                 "percentage":overallpct,
                 "grade":lettergrade,
             }
+            student_list.append(record)
 
+    except ValueError:
+        messagebox.showerror("data error", "problem converting marks to numbers ")
+    except Exception as err:
+        messagebox.showerror("error",f"soemthing went wrong while loading file")
 
+def formatsinglestu(student):
+    #this will format 1 students dictionary into a clean readeble block
+    text=""
+    text+= f"student name: {student['name']}\n"
+    text+= f"student number: {student['id']}\n"
+    text+= f"total coursework mark:{student['totalcw']}/60(Marks:{student['cw1']},{student['cw2']},{student['cw3']})\n"
+    text+= f"exam mark:{student['exam']}100\n"
+    text+= f"overall percentage:{student['percentage']:.1f}%\n"
+    text+= f"student grade:{student['grade']}\n"
+    text+=  "-" * 52 + "\n"
+    return text
 
