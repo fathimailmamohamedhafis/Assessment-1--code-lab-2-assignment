@@ -226,10 +226,67 @@ topmenubar= tk.Menu(window)
 window.config(menu=topmenubar)
 records_menu=tk.Menu (topmenubar,tearoff=0)
 topmenubar.add_cascade
-records_menu.add_command
-records_menu.add_command
-records_menu.add_command
-records_menu.add_command
-records_menu.add_command
-records_menu.add_command
-records_menu.add_command
+records_menu.add_command(label="1. view all students records", command= showstudents)
+records_menu.add_command(label="2. search individual student", command=lambda:search_entry.focus())
+records_menu.add_command(label="3.show highest overall score", command= showhigheststudent)
+records_menu.add_command(label="4.show lowest overall score", command=showloweststudent)
+
+records_menu.add_separator() #horizonta divider
+
+records_menu.add_command(label= "reload data file", command=load_student_file)
+records_menu.add_command(label="exit", command= window.quit)
+
+#header banner
+banner_title= tk.label(
+    window, 
+    text="class marks and student record manager",
+    font=("times new roman, 15, "bold?"),
+    bg="white",
+    fg="black",
+    pady=14,
+)
+
+banner_title.grid(row=0, column=0, columnspan=4, sticky="ew")
+button_config={
+    "font":("Times new roman", 15, "bold")
+    "bg":"#ffffff"
+    "fg":"#1f3a52",
+    "activebg": "#1f3a52"
+    "activefg": "#ffffff",
+    "bd": 1, 
+    "relief": "raised "
+    "cursor": "hand2"
+    "pady":8,
+
+}
+#sticky:ew is what stretches each button horizontally
+btn_all= tk.Button(window, text=" view all records", command = showstudents, **button_config)
+btn_all.grid (row=1, column=0, sticky="ew", padx=(15, 6), pafy= (15,8))
+
+btn_high= tk.Button(window, text=" highest total score", command = showhigheststudent, **button_config)
+btn_high.grid (row=1, column=1, sticky="ew", padx=6, pafy= (15,8))
+
+btn_low= tk.Button(window, text=" lowest total score", command = showloweststudent, **button_config)
+btn_low.grid (row=1, column=2, sticky="ew", padx=(6, 15), pafy= (15,8))
+
+#search bar row
+search_label= tk.Label(
+    window, 
+    text= "search name or student id:",
+     "font":("Times new roman", 15, "bold")
+     "bg":"#ffffff"
+     "fg":"#1f3a52",
+     anchor="w"#this will left align the text inside the label
+
+
+)
+
+search_label.grid(row=2, column= 0, sticky = "ew", padx=(15,6), pady=(4,12))
+
+search_entry=tk.Entry(window, font=("times new roman. 12), bd=1, relied="solid")
+search_entry.grid(row=2, column=1, sticky="ew", padx=6, pady=(4,12))
+#this will make the search trigger automatically when pressing enter in the search bar
+search_entry.bind("<return>", lambda event: find_individual_student())
+
+
+
