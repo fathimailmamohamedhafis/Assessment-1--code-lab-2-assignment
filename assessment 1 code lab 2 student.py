@@ -197,3 +197,39 @@ def showloweststudent():
     report+= "=" * 52 + "\n\n"
     report += formatsinglestu(loweststudent)
 
+    writetoscreen(report)
+    statuslabel.config(text=f"showing lowest score: {loweststudent['name']}")
+
+
+def cleardisplay():
+    #clears search input field
+    searchentry.delete(0,tk.END)
+    writetoscreen("select one menu option from above or student by name or id")
+
+
+#layout setup
+window.tk.TK() #intializing the main application window
+window.title
+window.geometry("700x700")
+window.minsize("500x500")
+window.configure(bg="blue")
+
+
+window.columnconfigure(0, weight=1)
+window.columnconfigure(1, weight=1)
+window.columnconfigure(2, weight=1)
+
+#row 3 will expand vertically
+window.rowconconfigure(3, weight=1)
+
+topmenubar= tk.Menu(window)
+window.config(menu=topmenubar)
+records_menu=tk.Menu (topmenubar,tearoff=0)
+topmenubar.add_cascade
+records_menu.add_command
+records_menu.add_command
+records_menu.add_command
+records_menu.add_command
+records_menu.add_command
+records_menu.add_command
+records_menu.add_command
