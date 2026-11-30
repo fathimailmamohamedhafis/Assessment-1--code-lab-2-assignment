@@ -136,14 +136,21 @@ def findindividualstudent():
         writetoscreen("no records loaded ")
         return
 
-    query = searchentry.get ().strip().lower()
+    rawquery = searchentry.get().strip()
+    query = rawquery.lower()
 
     if query =="": #this asks for input of student name or id
         messagebox.showinfo("input needed")
         return
 
     matches = []
-    for student in student_list:
+        #match if the query is equal to the exact id of the student
+    for student in student_list
+        if query == student ["id"].lower() or query in student ["name"].lower():
+           matches.append(student)
+
+    if len (matches)==0:
+        writetoscreen(f"no student match'{searchentry.get ().strip()}'.\nTry searching by exact ID")    
         #checks if search matches the student 
         statuslabel.config(text="search returned 0 results")
 
@@ -173,5 +180,20 @@ def highstudent():
     report += formatsinglestu(topstudent)
 
     writetoscreen(report)
-    
+    statuslabel.config(text=f"showing highest scorer:{topstudent['name']}")
+
+def showloweststudent():
+    #finds the student with the lowest total score using linear scan
+    if len (student_list)==0:
+        writetoscreen("no records loaded")
+        return
+    loweststudent = student_list[0]
+
+    for student in student_list:
+        if student["total_score"]<loweststudent["total_score"]:
+            loweststudent= student
+
+    report = "student with lowest score\n"
+    report+= "=" * 52 + "\n\n"
+    report += formatsinglestu(loweststudent)
 
